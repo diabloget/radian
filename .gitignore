@@ -1,0 +1,19 @@
+# AppImage
+appimage-build/
+*.AppImage
+build-appimage.sh
+
+# Flatpak
+build-dir/
+.flatpak-builder/
+
+# Bundler
+.bundle/
+vendor/
+Gemfile.lock
+
+# Editor / OS
+*.swp
+*~
+.idea/
+.vscode/

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Radian
+Comment=Match your sensitivity across games
+Exec=io.github.diabloget.radian
+Icon=io.github.diabloget.radian
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=Mouse;Sensitivity;Gaming;
+StartupNotify=true

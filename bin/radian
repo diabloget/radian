@@ -1,0 +1,21 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Flatpak sets GEM_HOME to /app/gems via the manifest.
+# AppImage sets GEM_HOME via AppRun before invoking this script.
+# Native runs have no GEM_HOME — fall back to the system gem path.
+unless ENV['GEM_HOME']
+  system_ruby_version = RbConfig::CONFIG['ruby_version']
+  ENV['GEM_HOME'] = "/usr/local/lib/ruby/gems/#{system_ruby_version}"
+  ENV['GEM_PATH'] = ENV['GEM_HOME']
+end
+
+Gem.clear_paths
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+
+require 'dbus'
+require 'gtk4'
+
+require 'radian/app'
+Radian::App.new.run
